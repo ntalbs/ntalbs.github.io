@@ -18,10 +18,10 @@ on
 </span></span></span><span class=line><span class=cl><span class=s>        &#34;&#34;&#34;</span><span class=p>;</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=n>System</span><span class=p>.</span><span class=na>out</span><span class=p>.</span><span class=na>println</span><span class=p>(</span><span class=n>json</span><span class=p>);</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=p>}</span><span class=w>
-</span></span></span></code></pre></div><p>여러 줄의 문자열을 이어 붙이지 않아도 되고, 문자열 안에 있는 큰따옴표를
-이스케이프 없이 그대로 쓸 수 있어 문자열의 최종 모양을 쉽게 파악할 수
-있게 된다. 나는 이게 코드 가독성에 큰 영향을 미치기 때문에 중요하다고
-생각한다.</p><p>Rust에서도 여러 행으로 된 문자열을 간단히 표현할 수 있다. 문자열에
+</span></span></span></code></pre></div><p>여러 줄의 문자열을 이어 붙이지 않아도 되고, 문자열 안에 있는
+큰따옴표를 이스케이프 없이 그대로 쓸 수 있어 문자열의 최종 모양을 쉽게
+파악할 수 있게 된다. 나는 이게 코드 가독성에 큰 영향을 미치기 때문에
+중요하다고 생각한다.</p><p>Rust에서도 여러 행으로 된 문자열을 간단히 표현할 수 있다. 문자열에
 큰따옴표나 역슬래시(<code>\</code>)가 없다면 그냥 문자열을 여러 줄로 써주면 된다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-rust data-lang=rust><span class=line><span class=cl><span class=kd>let</span><span class=w> </span><span class=n>text</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=s>&#34;hello
 </span></span></span><span class=line><span class=cl><span class=s>world&#34;</span><span class=p>;</span><span class=w>
 </span></span></span></code></pre></div><p>문자열에 포함된 역슬래시를 이스케이프가 아닌 문자열의 일부로 사용하고
@@ -107,13 +107,12 @@ raw string에서는 이스케이프를 인식하지 않지만 큰따옴표가 �
 </span></span></span><span class=line><span class=cl><span class=go>        }
 </span></span></span></code></pre></div><p>이런 문제는 Java 텍스트 블록에서는 발생하지 않는다. 텍스트 블록의 첫
 줄만 보고 판단하면 안 된다. 제대로 처리하려면 문자열 전체를 읽어 가장
-왼쪽에 있는 문자가 1열에 표시되도록 문자열을 조작해야 한다.</p><h2 id=indoc-크레잇>indoc 크레잇</h2><p><code>text!</code> 매크로를 어떻게 아름답게 구현할 수 있을지 생각하며 이것
-저것 검색하다가 <a href=https://crates.io/crates/indoc>indoc</a>을
-발견했다. 설명을 읽어보니 내가 의도했던 기능이 이미 모두 구현되어
-있었다. 그리고 <a href=https://crates.io/crates/serde_json>serde_json</a>을
-포함해 엄청나게 많은 다른 크레잇에서 이미 indoc 크레잇이 사용하고 있는
-것도 보였다.</p><p>처음부터 이걸 발견했다면 직접 매크로를 구현한다며 삽질을 하지는
-않았을 텐데. <code>text!</code> 매크로를 수정해 공개하는 것은 무의미해졌다.</p><p>이렇게 해서 내 두 번째 공개 크레잇이 될 뻔했던 <code>text_blocks</code>는
+왼쪽에 있는 문자가 1열에 표시되도록 문자열을 조작해야 한다.</p><h2 id=indoc-크레잇>indoc 크레잇</h2><p><code>text!</code> 매크로를 어떻게 아름답게 구현할 수 있을지 생각하며 이것저것
+검색하다가 <a href=https://crates.io/crates/indoc>indoc</a>을 발견했다. 설명을
+읽어보니 내가 의도했던 기능이 이미 모두 구현되어 있었다. 그리고
+<a href=https://crates.io/crates/serde_json>serde_json</a>을 포함해 엄청나게
+많은 다른 크레잇에서 이미 indoc 크레잇이 사용하고 있는 것도 보였다.</p><p>처음부터 이걸 발견했다면 직접 매크로를 구현한다며 삽질을 하지는 않았을
+텐데. <code>text!</code> 매크로를 수정해 공개하는 것은 무의미해졌다.</p><p>이렇게 해서 내 두 번째 공개 크레잇이 될 뻔했던 <code>text_blocks</code>는
 태어나자마자 빛도 보지 못하고 휴지통으로 직행하게 되었다.</p><h2 id=참고>참고</h2><ul><li><a href=https://crates.io/crates/indoc>indoc</a> 구현하려 했던 모든 기능을
 이미 구현했고, 다른 프로젝트에서도 많이 사용되고 있다.</li><li><a href=/2025/parameterized-test-in-rust/>Rust 매개변수 테스트</a> 매개변수
 테스트를 작성할 때 유용하게 사용할 수 있는 속성형

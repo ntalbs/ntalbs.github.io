@@ -9,7 +9,7 @@ on
 <a href=/tags/db/>DB
 </a><a href=/tags/oracle/>Oracle
 </a><a href=/tags/sqlplus/>SQL*Plus
-</a><a href=/tags/%ed%8c%81/>팁</a></p></header><section class=post-content><p>select한 결과를 shell에서 참조해야 하는 경우 다음과 같이 하면 된다.</p><h2 id=방법-1>방법 1</h2><div class=highlight><pre tabindex=0 class=chroma><code class=language-sh data-lang=sh><span class=line><span class=cl><span class=cp>#!/bin/ksh
+</a><a href=/tags/%ed%8c%81/>팁</a></p></header><section class=post-content><p>select 한 결과를 shell에서 참조해야 하는 경우 다음과 같이 하면 된다.</p><h2 id=방법-1>방법 1</h2><div class=highlight><pre tabindex=0 class=chroma><code class=language-sh data-lang=sh><span class=line><span class=cl><span class=cp>#!/bin/ksh
 </span></span></span><span class=line><span class=cl><span class=nv>VALUE</span><span class=o>=</span><span class=sb>`</span>sqlplus -silent <span class=s2>&#34;user/passwd@sid&#34;</span> &lt; <span class=nb>set</span> pagesize <span class=m>0</span> <span class=se>\
 </span></span></span><span class=line><span class=cl>feedback off verify off heading off <span class=nb>echo</span> off
 </span></span><span class=line><span class=cl><span class=k>select</span> max<span class=o>(</span>c1<span class=o>)</span> from t1<span class=p>;</span>

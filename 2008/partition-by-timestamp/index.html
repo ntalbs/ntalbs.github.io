@@ -28,7 +28,8 @@ on
 </span></span></span><span class=line><span class=cl><span class=n>partition</span><span class=w> </span><span class=n>p_max</span><span class=w> </span><span class=k>values</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>less</span><span class=w> </span><span class=k>than</span><span class=w> </span><span class=p>(</span><span class=k>maxvalue</span><span class=p>)</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=p>);</span><span class=w>
-</span></span></span></code></pre></div><p>파티션 키 컬럼이 <code>TIMESTAMP</code>인 컬럼으로 파티션을 할 때는 다음과 같이 하면 될 것 같다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-sql data-lang=sql><span class=line><span class=cl><span class=k>create</span><span class=w> </span><span class=k>table</span><span class=w> </span><span class=n>t</span><span class=w> </span><span class=p>(...)</span><span class=w>
+</span></span></span></code></pre></div><p>파티션 키 컬럼이 <code>TIMESTAMP</code>인 컬럼으로 파티션을 할 때는 다음과 같이
+하면 될 것 같다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-sql data-lang=sql><span class=line><span class=cl><span class=k>create</span><span class=w> </span><span class=k>table</span><span class=w> </span><span class=n>t</span><span class=w> </span><span class=p>(...)</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=n>tablespace</span><span class=w> </span><span class=p>...</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=n>partition</span><span class=w> </span><span class=k>by</span><span class=w> </span><span class=n>range</span><span class=w> </span><span class=p>(</span><span class=n>dt</span><span class=p>)</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=p>(</span><span class=w>

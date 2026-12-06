@@ -7,7 +7,9 @@
 <svg data-bs-theme-value="light" class="icon-sun" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 108 0 4 4 0 10-8 0m-5 0h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7-.7.7m0 11.4.7.7m-12.1-.7-.7.7"/></svg></span></button></div></div></nav><header class=page-head><div class=container><div class=single-line-text-container><p class=blog-description>내 이 세상 도처에서 쉴 곳을 찾아보았으나, 마침내 찾아낸, 컴퓨터가 있는 구석방보다 나은 곳은 없더라.</p></div></div></header><main class=container role=main><article class=post><header><h1 class=post-title>프로젝트 오일러 8</h1><p class=post-meta><time datetime=2015-02-25 itemprop=datePublished>2015-02-25</time>
 on
 <a href=/tags/project-euler/>Project Euler
-</a><a href=/tags/clojure/>Clojure</a></p></header><section class=post-content><blockquote><p>1000자리 숫자 안에서 이어지는 5자리 숫자의 곱 중 최대값은?</p><p>문제 자세히 보기: <a href="http://euler.synap.co.kr/prob_detail.php?id=8">[국어]</a></p></blockquote><p>1,000자리 숫자라고 하지만 1,000개의 숫자 리스트로 보는 편이 문제를 풀기에 더 좋을 것 같다. Clojure에서는 문자열도 시퀀스로 다룰 수 있으므로 <code>bigint</code>를 쓰기 보다는 문자열로 만들어 작업하는 게 더 편하다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-clojure data-lang=clojure><span class=line><span class=cl><span class=p>(</span><span class=k>def </span><span class=nv>s</span>
+</a><a href=/tags/clojure/>Clojure</a></p></header><section class=post-content><blockquote><p>1000자리 숫자 안에서 이어지는 5자리 숫자의 곱 중 최대값은?</p><p>문제 자세히 보기: <a href="http://euler.synap.co.kr/prob_detail.php?id=8">[국어]</a></p></blockquote><p>1,000자리 숫자라고 하지만 1,000개의 숫자 리스트로 보는 편이 문제를
+풀기에 더 좋을 것 같다. Clojure에서는 문자열도 시퀀스로 다룰 수
+있으므로 <code>bigint</code>를 쓰기보다는 문자열로 만들어 작업하는 게 더 편하다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-clojure data-lang=clojure><span class=line><span class=cl><span class=p>(</span><span class=k>def </span><span class=nv>s</span>
 </span></span><span class=line><span class=cl>  <span class=p>(</span><span class=nb>str </span><span class=s>&#34;73167176531330624919225119674426574742355349194934&#34;</span>
 </span></span><span class=line><span class=cl>       <span class=s>&#34;96983520312774506326239578318016984801869478851843&#34;</span>
 </span></span><span class=line><span class=cl>       <span class=s>&#34;85861560789112949495459501737958331952853208805511&#34;</span>
@@ -33,14 +35,22 @@ user=> s
 "731671765313306249192251196744265..."
 user=> (seq s)
 (\7 \3 \1 \6 \7 \1 \7 \6 \5 \3 ...)
-</pre><p>문자열 시퀀스의 각 요소는 <code>Character</code>이므로 이를 숫자(정수)로 바꿔주는 함수가 필요하다. 이 함수는 <a href=http://docs.oracle.com/javase/8/docs/api/java/lang/Character.html#digit-char-int->Character#digit</a>를 이용해 간단히 작성할 수 있다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-clojure data-lang=clojure><span class=line><span class=cl><span class=p>(</span><span class=kd>defn </span><span class=nv>to-int</span> <span class=p>[</span><span class=nv>c</span><span class=p>]</span> <span class=p>(</span><span class=nf>Character/digit</span> <span class=nv>c</span> <span class=mi>10</span><span class=p>))</span>
+</pre><p>문자열 시퀀스의 각 요소는 <code>Character</code>이므로 이를 숫자(정수)로 바꿔주는
+함수가 필요하다. 이 함수는
+<a href=http://docs.oracle.com/javase/8/docs/api/java/lang/Character.html#digit-char-int->Character#digit</a>를
+이용해 간단히 작성할 수 있다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-clojure data-lang=clojure><span class=line><span class=cl><span class=p>(</span><span class=kd>defn </span><span class=nv>to-int</span> <span class=p>[</span><span class=nv>c</span><span class=p>]</span> <span class=p>(</span><span class=nf>Character/digit</span> <span class=nv>c</span> <span class=mi>10</span><span class=p>))</span>
 </span></span></code></pre></div><p><code>to-int</code>를 이용하면 다음과 같이 숫자 시퀀스를 얻을 수 있다.</p><pre class=console>
 user=> (map to-int s)
 (7 3 1 6 7 1 7 6 5 3 ...)
-</pre><p>이제 숫자 시퀀스에서 연속된 숫자 다섯 개씩 불러오면 되는데, <code>partition</code> 함수를 사용하면 쉽게 풀 수 있다. <code>partition</code> 함수는 <code>n</code>개의 아이템을 가지는 리스트의 지연 시퀀스를 리턴하며, <code>step</code>을 지정할 수 있다. 여기서는 <code>step</code>을 1로 지정하면 된다.</p><pre class=console>
+</pre><p>이제 숫자 시퀀스에서 연속된 숫자 다섯 개씩 불러오면 되는데,
+<code>partition</code> 함수를 사용하면 쉽게 풀 수 있다. <code>partition</code> 함수는
+<code>n</code>개의 아이템을 가지는 리스트의 지연 시퀀스를 리턴하며, <code>step</code>을
+지정할 수 있다. 여기서는 <code>step</code>을 1로 지정하면 된다.</p><pre class=console>
 user=> (partition 5 1 *1)
 ((7 3 1 6 7) (3 1 6 7 1) (1 6 7 1 7) ...)
-</pre><p>리스트의 시퀀스를 구했다. 각 리스트는 이어지는 다섯 개의 숫자를 나타낸다. 각 리스트의 요소를 곱한 다음 최대값을 구하면 되므로 다음과 같이 하면 답을 구할 수 있다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-clojure data-lang=clojure><span class=line><span class=cl><span class=p>(</span><span class=kd>defn </span><span class=nv>solve-kr</span> <span class=p>[]</span>
+</pre><p>리스트의 시퀀스를 구했다. 각 리스트는 이어지는 다섯 개의 숫자를
+나타낸다. 각 리스트의 요소를 곱한 다음 최대값을 구하면 되므로 다음과
+같이 하면 답을 구할 수 있다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-clojure data-lang=clojure><span class=line><span class=cl><span class=p>(</span><span class=kd>defn </span><span class=nv>solve-kr</span> <span class=p>[]</span>
 </span></span><span class=line><span class=cl>  <span class=p>(</span><span class=nf>-&gt;&gt;</span> <span class=nv>s</span>
 </span></span><span class=line><span class=cl>       <span class=p>(</span><span class=nb>map </span><span class=nv>to-int</span><span class=p>)</span>
 </span></span><span class=line><span class=cl>       <span class=p>(</span><span class=nf>partition</span> <span class=mi>5</span> <span class=mi>1</span><span class=p>)</span>
@@ -50,7 +60,12 @@ user=> (partition 5 1 *1)
 p008=> (time (solve-kr))
 "Elapsed time: 11.636357 msecs"
 40???
-</pre><h2 id=업데이트>업데이트</h2><p>Project Euler 사이트 <a href="https://projecteuler.net/problem=8">[Problem 8]</a>을 보면 문제가 살짝 바뀌어 있다. 처음에는 인접한 다섯 개의 숫자를 곱하는 것이었는데 지금은 13개의 숫자를 곱한 최대값을 구하라고 되어 있다. 그런다고 문제가 어려워지는 것은 아니다. 다섯 개씩 자르던 부분을 13개씩 자르도록 바꿔주기만 하면 된다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-clojure data-lang=clojure><span class=line><span class=cl><span class=p>(</span><span class=kd>defn </span><span class=nv>solve-en</span> <span class=p>[]</span>
+</pre><h2 id=업데이트>업데이트</h2><p>Project Euler 사이트 <a href="https://projecteuler.net/problem=8">[Problem
+8]</a>을 보면 문제가 살짝 바뀌어
+있다. 처음에는 인접한 다섯 개의 숫자를 곱하는 것이었는데 지금은 13개의
+숫자를 곱한 최대값을 구하라고 되어 있다. 그런다고 문제가 어려워지는
+것은 아니다. 다섯 개씩 자르던 부분을 13개씩 자르도록 바꿔주기만 하면
+된다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-clojure data-lang=clojure><span class=line><span class=cl><span class=p>(</span><span class=kd>defn </span><span class=nv>solve-en</span> <span class=p>[]</span>
 </span></span><span class=line><span class=cl>  <span class=p>(</span><span class=nf>-&gt;&gt;</span> <span class=nv>s</span>
 </span></span><span class=line><span class=cl>       <span class=p>(</span><span class=nb>map </span><span class=nv>to-int</span><span class=p>)</span>
 </span></span><span class=line><span class=cl>       <span class=p>(</span><span class=nf>partition</span> <span class=mi>13</span> <span class=mi>1</span><span class=p>)</span>

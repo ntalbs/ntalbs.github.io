@@ -8,7 +8,9 @@
 on
 <a href=/tags/db/>DB
 </a><a href=/tags/oracle/>Oracle</a></p></header><section class=post-content><p>테이블을 다른 테이블스페이스로 옮기려면 다음과 같이 한다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-sql data-lang=sql><span class=line><span class=cl><span class=k>ALTER</span><span class=w> </span><span class=k>TABLE</span><span class=w> </span><span class=n>t</span><span class=w> </span><span class=k>MOVE</span><span class=w> </span><span class=n>TABLESPACE</span><span class=w> </span><span class=n>ts_name</span><span class=p>;</span><span class=w>
-</span></span></span></code></pre></div><p>그러나 <code>LONG</code>형 컬럼을 포함하고 있는 테이블에 위 명령을 실행하면 <code>ora-00997</code> 에러가 발생한다. CTAS를 사용해 테이블 복사를 시도해도 같은 에러가 발생한다.</p><pre class=console>
+</span></span></span></code></pre></div><p>그러나 <code>LONG</code>형 컬럼을 포함하고 있는 테이블에 위 명령을 실행하면
+<code>ora-00997</code> 에러가 발생한다. CTAS를 사용해 테이블 복사를 시도해도 같은
+에러가 발생한다.</p><pre class=console>
 SQL> create table t (n number, l long);
 Table created.
 
@@ -17,7 +19,10 @@ alter table t move
 *
 ERROR at line 1:
 ORA-00997: illegal use of LONG datatype
-</pre><p><code>LONG</code>형 컬럼을 포함한 테이블을 다른 테이블스페이스로 옮길때는 다음 두 가지 방법을 사용할 수 있다.</p><h2 id=1-long형을-lob-형으로-변경>1. <code>LONG</code>형을 <code>LOB</code> 형으로 변경</h2><p><code>to_lob</code> 함수를 사용해 <code>LONG</code>형을 <code>LOB</code>형으로 바꿔 <code>SELECT</code>해 테이블을 생성한다. <code>to_lob</code> 함수 옆에 컬럼 alias를 써줘야 에러가 발생하지 않고 해당 alias가 새로 만드는 테이블의 컬럼 이름이 된다.</p><pre class=console>
+</pre><p><code>LONG</code>형 컬럼을 포함한 테이블을 다른 테이블스페이스로 옮길 때는 다음
+두 가지 방법을 사용할 수 있다.</p><h2 id=1-long형을-lob-형으로-변경>1. <code>LONG</code>형을 <code>LOB</code> 형으로 변경</h2><p><code>to_lob</code> 함수를 사용해 <code>LONG</code>형을 <code>LOB</code>형으로 바꿔 <code>SELECT</code>해 테이블을
+생성한다. <code>to_lob</code> 함수 옆에 컬럼 alias를 써줘야 에러가 발생하지 않고
+해당 alias가 새로 만드는 테이블의 컬럼 이름이 된다.</p><pre class=console>
 SQL> create table t_lob as select n, to_lob(l) l from t
 
 Table created.

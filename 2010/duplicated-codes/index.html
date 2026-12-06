@@ -16,7 +16,7 @@ on
 </span></span><span class=line><span class=cl>  <span class=p>}</span>
 </span></span><span class=line><span class=cl><span class=p>},</span> <span class=k>this</span><span class=p>).</span><span class=nx>bind</span><span class=p>();</span>
 </span></span></code></pre></div><p>중복 코드에 민감한 개발자라면 당장에 중복된 부분이 눈에 들어올
-것이다. 4째 줄과 6째 줄에 <code>this.printUrl = oData.redirectURL</code> 부분이
+것이다. 넷째 줄과 여섯째 줄에 <code>this.printUrl = oData.redirectURL</code> 부분이
 중복이다. 단순한 코드라서 언듯 보기에는 별 문제가 없어 보일는지
 모르겠다. 그러나 꼭 그렇지만은 않다. 문제가 생길 가능성이 있다면 꼭
 문제가 생긴다.</p><p>얼마 전 일이다. 퇴근하려고 하는데 갑자기 개발자가 달려왔다. 자기
@@ -26,7 +26,7 @@ on
 때문에 PC마다 다른 현상이 발생하는지 감을 잡을 수 없었다.</p><p>한참을 헤매다가, 어도비 리더가 설치된 PC에서는 제대로 동작하지 않고
 어도비 리더가 설치되지 않은 PC에서는 제대로 동작한다는 것을 알게
 되었다. 소스 코드에서 어도비 리더가 설치되어 있는지를 확인해 다르게
-분기하는 부분을 찾았 확인했다. 앞에서 본 코드인데, 약간 수정되어
+분기하는 부분을 찾아 확인했다. 앞에서 본 코드인데, 약간 수정되어
 있었다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-js data-lang=js><span class=line><span class=cl><span class=kd>var</span> <span class=nx>fnCallback</span> <span class=o>=</span> <span class=nx>$Fn</span><span class=p>(</span><span class=kd>function</span><span class=p>(</span><span class=nx>bSuccess</span><span class=p>,</span> <span class=nx>sMessage</span><span class=p>,</span> <span class=nx>oData</span><span class=p>)</span> <span class=p>{</span>
 </span></span><span class=line><span class=cl>  <span class=c1>// ...
 </span></span></span><span class=line><span class=cl>  <span class=k>if</span> <span class=p>(</span><span class=nx>acrobat</span><span class=p>.</span><span class=nx>isInstalled</span><span class=p>)</span> <span class=p>{</span>
@@ -42,12 +42,12 @@ on
 해결하기 위해 <code>this.printUrl</code> 앞에 <code>this.serverLocation + "/"</code>를
 붙이도록 했는데 <code>if</code> 문의 양쪽 브랜치를 수정하지 않고 한쪽만
 수정했다. 그리고 어도비 리더가 설치된 환경에서만 테스트를 했을
-것이다. 다른 개발자는 서버쪽에서 또다른 작업을 한 다음, 어도비 리더가
+것이다. 다른 개발자는 서버 쪽에서 또 다른 작업을 한 다음, 어도비 리더가
 설치되지 않은 환경에서만 테스트를 해보고는 제대로 돌아간다고 생각했을
 것이다. 결국 이 부분에서 문제가 터졌다.</p><p>애초에 문제를 유발한 것은 거의 비슷한 코드가 두 곳에 있었다는
 것이다. 이런 경우 대부분 한 곳이 바뀌면 다른 곳도 함께 바뀌어야
-한다. 그러나 개발자가 한 쪽을 수정하면서 다른 쪽은 수정하지 않아
-문제가 발생핬다. 급하게 수정하다보면 이런 일이 많지만, 이 부분을
+한다. 그러나 개발자가 한쪽을 수정하면서 다른 쪽은 수정하지 않아
+문제가 발생했다. 급하게 수정하다 보면 이런 일이 많지만, 이 부분을
 수정한 개발자가 '보이스카우트 규칙'에 따라 자신이 수정한 부분을
 깔끔하게 정리했더라면 이런 삽질은 없었을 것이다.</p><p>최근에 코드를 다시 살펴보니 원래의 모습으로 돌아가 있다. 그러나 마음에
 들지 않는다. 다음과 같은 식이 낫지 않을까?</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-js data-lang=js><span class=line><span class=cl><span class=kd>var</span> <span class=nx>fnCallback</span> <span class=o>=</span> <span class=nx>$Fn</span><span class=p>(</span><span class=kd>function</span><span class=p>(</span><span class=nx>bSuccess</span><span class=p>,</span> <span class=nx>sMessage</span><span class=p>,</span> <span class=nx>oData</span><span class=p>)</span> <span class=p>{</span>
@@ -59,7 +59,7 @@ on
 좋은 개발자가 될 수 있다. 수정하는 부분과 그 주변 코드를 작업하기
 전보다 더 깔끔하게 정리하면 좋다. 코드 중복이 눈에 띄면 적절히
 제거해야 한다. 약간의 시간을 들여 정리를 해두면 위 경우처럼 나중에
-헤메는 것을 방지할 수 있다.</p></section><footer class=post-footer><div class="social button-box"><a href=https://twitter.com/share class=twitter-share-button data-show-count=false>Tweet</a>
+헤매는 것을 방지할 수 있다.</p></section><footer class=post-footer><div class="social button-box"><a href=https://twitter.com/share class=twitter-share-button data-show-count=false>Tweet</a>
 <a class=twitter-follow-button href=https://twitter.com/ntalbs data-show-count=false>Follow @ntalbs</a>
 <script async src=//platform.twitter.com/widgets.js></script></div><nav class=article-nav><a class=next href=/2010/recover-db-no-archivelog-mode/>noarchivelog mode에서의 복구</a>
 <a class=prev href=/2010/id-2/>아이디 2</a></nav></footer></article></main><section class=section><div class=container id=giscus-area></div></section><template id=giscus-template><script src=https://giscus.app/client.js data-repo=ntalbs/blog-comments data-repo-id=R_kgDOSlRiJA data-category=General data-category-id=DIC_kwDOSlRiJM4C9ovb data-mapping=pathname data-strict=0 data-reactions-enabled=1 data-emit-metadata=0 data-input-position=top data-theme=light_protanopia data-lang=en crossorigin=anonymous async></script></template><script>(function(){let s=localStorage.getItem("mode")||"light",o=s==="light"?"light_protanopia":"dark_protanopia",e=document.getElementById("giscus-template");if(!e)return;let t=e.content.cloneNode(!0),n=t.querySelector("script");n&&n.setAttribute("data-theme",o),document.getElementById("giscus-area").appendChild(t)})()</script><script src=/js/index.min.js type=text/javascript></script><footer class=page-bottom><div class=inner><section class=copyright>© 2008-2026 <a href=/about/>ntalbs</a></section><section class=poweredby>Powered by <a class=hugo href=https://gohugo.io>Hugo</a></section></div></footer><div class="shortcuts hidden"><div class=heading><h3>Keyboard shortcuts</h3><div class=close><a href=#>Close</a></div></div><table><tr><td><span class=key>h</span>

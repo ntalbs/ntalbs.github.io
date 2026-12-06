@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko-kr><head><meta charset=UTF-8><meta http-equiv=content-language content='ko-KR'><meta name=description content="나는 테스트를 작성하고 커버리지를 높이는 것을 좋아한다. 커버리지 리포트를 보며 테스트 커버리지 수치가 높아지면 기분이 좋다. 붉은 색으로 표시되었던 부분이 초록색으로 바뀌는 것을 보면 묘한 만족감이 든다.
+<!doctype html><html lang=ko-kr><head><meta charset=UTF-8><meta http-equiv=content-language content='ko-KR'><meta name=description content="나는 테스트를 작성하고 커버리지를 높이는 것을 좋아한다. 커버리지 리포트를 보며 테스트 커버리지 수치가 높아지면 기분이 좋다. 붉은색으로 표시되었던 부분이 초록색으로 바뀌는 것을 보면 묘한 만족감이 든다.
 "><meta name=keywords content="rust,coverage,test"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=google-site-verification content="U8HPz3to00q8wRxuKaw82QsuVvOzGyPxcWhySSYAjOE"><title>Rust 테스트 커버리지 @ntalbs' stuff</title><link rel="shortcut icon" href=/favicon.ico><link rel=stylesheet href=/css/style.min.css><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200&display=swap"><script>const mode=localStorage.getItem("mode")||"light";document.documentElement.dataset.theme=mode,document.documentElement.className=mode</script><script async src="https://www.googletagmanager.com/gtag/js?id=UA-2098194-3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","UA-2098194-3")</script><script type=text/javascript>(function(e,t,n,s,o,i,a){e[n]=e[n]||function(){(e[n].q=e[n].q||[]).push(arguments)},i=t.createElement(s),i.async=1,i.src="https://www.clarity.ms/tag/"+o,a=t.getElementsByTagName(s)[0],a.parentNode.insertBefore(i,a)})(window,document,"clarity","script","jce8mxrx8a")</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3882204692252974" crossorigin=anonymous></script></head><body><div id=progress><div id=bar></div><div class=container><div id=scroll-title>Rust 테스트 커버리지</div></div></div><nav class=navbar role=navigation><div class=container><a class="navbar-brand unselectable" href=/>@ntalbs' stuff</a><div class=navbar-items id=nav-items><input id=search type=search class=nav-item placeholder="Search this site" autocomplete=off>
 <a class="nav-item unselectable" href=/archive/>Archive</a>
 <a class="nav-item unselectable" href=/tags/>Tags</a>
@@ -8,18 +8,18 @@
 <svg data-bs-theme-value="light" class="icon-sun" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 108 0 4 4 0 10-8 0m-5 0h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7-.7.7m0 11.4.7.7m-12.1-.7-.7.7"/></svg></span></button></div></div></nav><header class=page-head><div class=container><div class=single-line-text-container><p class=blog-description>내 이 세상 도처에서 쉴 곳을 찾아보았으나, 마침내 찾아낸, 컴퓨터가 있는 구석방보다 나은 곳은 없더라.</p></div></div></header><main class=container role=main><article class=post><header><h1 class=post-title>Rust 테스트 커버리지</h1><p class=post-meta><time datetime=2026-04-15 itemprop=datePublished>2026-04-15</time>
 on
 <a href=/tags/rust/>Rust</a></p></header><section class=post-content><p>나는 테스트를 작성하고 커버리지를 높이는 것을 좋아한다. 커버리지
-리포트를 보며 테스트 커버리지 수치가 높아지면 기분이 좋다. 붉은 색으로
+리포트를 보며 테스트 커버리지 수치가 높아지면 기분이 좋다. 붉은색으로
 표시되었던 부분이 초록색으로 바뀌는 것을 보면 묘한 만족감이 든다.</p><p>예전에는 Rust에서 테스트 커버리지를 보려면
 <a href=https://github.com/xd009642/tarpaulin>tarpaulin</a>을 썼는데, 요즘에는
 <a href=https://github.com/taiki-e/cargo-llvm-cov>cargo-llvm-cov</a>가 대세인
-듯 하다. 두 프로젝트의 깃헙 저장소를 확인해보면 <code>cargo-llvm-cov</code>쪽이
+듯하다. 두 프로젝트의 깃헙 저장소를 확인해 보면 <code>cargo-llvm-cov</code>쪽이
 더 활발하게 업데이트되고 있다.</p><p>구글 제미니도 <code>cargo-llvm-cov</code>를 권장한다. 커버리지 리포트도
 <code>cargo-llvm-cov</code>로 생성한 쪽이 훨씬 낫다.</p><h2 id=설치-및-실행>설치 및 실행</h2><p>다음 명령으로 <code>cargo-llvm-cov</code>를 간단히 설치할 수 있다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>cargo install cargo-llvm-cov
 </span></span></code></pre></div><p>이제 다음 명령으로 커버리지 리포트를 생성할 수 있다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>cargo llvm-cov
 </span></span></code></pre></div><p>위 명령은 테스트를 실행하고 커버리지 요약 정보를 콘솔에
 표시한다. <code>--open</code> 옵션을 주면 커버리지 리포트를 HTML로 생성한 후
 브라우저로 열어준다.</p><p>브랜치 커버리지를 보려면 <code>--branch</code> 옵션을 추가해야 한다. <code>--branch</code>는
-unstable하므로 Niglty 툴체인을 사용하도록 해야 한다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>cargo +nightly llvm-cov --branch
+unstable 하므로 Niglty 툴체인을 사용하도록 해야 한다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>cargo +nightly llvm-cov --branch
 </span></span></code></pre></div><img class=shadow src=coverage-report.webp alt="커버리지 리포트"><p>매번 <code>cargo llvm-cov --open</code>과 같이 길게 입력하고 싶지 않다면
 <code>~/.cargo/config.toml</code> 파일에 다음과 같이 <code>alias</code>를 정의할 수 있다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-toml data-lang=toml><span class=line><span class=cl><span class=p>[</span><span class=nx>alias</span><span class=p>]</span>
 </span></span><span class=line><span class=cl><span class=nx>cov</span> <span class=p>=</span> <span class=s2>&#34;llvm-cov --html --open&#34;</span>

@@ -8,7 +8,8 @@
 on
 <a href=/tags/db/>DB
 </a><a href=/tags/oracle/>Oracle
-</a><a href=/tags/%ed%8c%81/>팁</a></p></header><section class=post-content><p>압축된 덤프 파일을 압축 해제와 동시에 import 하는 방법이다. 압축을 해제할 만큼 디스크 공간이 충분하지 않을 때 유용하게 사용할 수 있다.</p><h2 id=1-파이프로-들어오는-데이터를-import-한다>1. 파이프로 들어오는 데이터를 import 한다.</h2><p>이 명령은 백그라운드로 실행되도록 한다.</p><pre class=console>
+</a><a href=/tags/%ed%8c%81/>팁</a></p></header><section class=post-content><p>압축된 덤프 파일을 압축 해제와 동시에 import 하는 방법이다. 압축을
+해제할 만큼 디스크 공간이 충분하지 않을 때 유용하게 사용할 수 있다.</p><h2 id=1-파이프로-들어오는-데이터를-import-한다>1. 파이프로 들어오는 데이터를 import 한다.</h2><p>이 명령은 백그라운드로 실행되도록 한다.</p><pre class=console>
 $ imp system/pw fromuser=scott file=pipe log=imp_${dump_file}.log ignore=y &
 </pre><h2 id=2-dump-파일을-압축-해제해-파이프로-넘긴다>2. dump 파일을 압축 해제해 파이프로 넘긴다.</h2><p><code>uncompress</code>로 압축 해제한 다음 <code>$pipe</code>로 넘긴다.</p><pre class=console>
 $ uncompress &lt; exp.dmp.Z &gt; $pipe

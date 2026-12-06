@@ -17,7 +17,7 @@ on
 <a href=https://github.com/ntalbs/hanfix-mode>hanfix-mode</a>를 만들어 MELPA에
 공개했다. 제미니에게 내 요구사항을 설명하니 바로 MathJax 수식 렌더링을
 처리할 Node.js 스크립트와 Emacs Lisp 패키지 코드를
-생성해냈다. 실행해 보니 역시나 제대로 작동하지 않았다. 그래도 코드를
+생성해 냈다. 실행해 보니 역시나 제대로 작동하지 않았다. 그래도 코드를
 살펴보니 어디를 어떻게 수정해야 할지 감이 왔다.</p><p>Node.js 스크립트부터 손을 봤다. 우선 CommonJS 형식으로 생성된 것을 ES
 Module 형식으로 바꿨다. 변수 이름도 내 마음에 들게 바꿨다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-js data-lang=js><span class=line><span class=cl><span class=p>...</span>
 </span></span><span class=line><span class=cl>  <span class=kr>const</span> <span class=nx>svgString</span> <span class=o>=</span> <span class=nx>adaptor</span><span class=p>.</span><span class=nx>outerHTML</span><span class=p>(</span><span class=nx>node</span><span class=p>);</span>
@@ -26,12 +26,12 @@ Module 형식으로 바꿨다. 변수 이름도 내 마음에 들게 바꿨다.<
 <code>&lt;mjx-container></code> 요소까지 포함한 HTML을 리턴한다. 내가 필요한 것은 그
 안에 들어 있는 SVG이므로 <code>innerHTML(node)</code>을 사용하도록 수정했다.</p><p>수식 렌더링은 MathJax가 다 해준다. 이 스크립트는 문자열을 받아
 MathJax에 전달하고 렌더링 결과를 출력하는 작업만 하면 된다. 간단한
-스크립트이기는 하지만, NPM에 공개해두면 다른 사용자가
+스크립트이기는 하지만, NPM에 공개해 두면 다른 사용자가
 <code>mathjax-preview</code>를 설치할 때 도움이 될 것이다. 명령행 인자를 처리하는
 부분을 다듬고 코드를 깔끔하게 정리한 다음
 <a href=https://www.npmjs.com/package/rendermj>rendermj</a>란 이름으로 NPM에
 공개했다.</p><h2 id=3>3</h2><p>제미니가 알려준 Emacs Lisp 코드는 손볼 곳이 많았다. 마음에 들지 않는
-부분을 제미니에게 다시 생성해달라고 요청했다.</p><ul><li>제미니는 이 패키지를 마이너 모드로 만들었는데, 버퍼에서 포인트에
+부분을 제미니에게 다시 생성해 달라고 요청했다.</p><ul><li>제미니는 이 패키지를 마이너 모드로 만들었는데, 버퍼에서 포인트에
 위치한 수식을 꺼내 미리보기를 하는 기능만 제공하므로 굳이 마이너
 모드로 만들 필요는 없어 보였다. 그냥 미리보기 기능만 제공하는
 패키지로 수정했다.</li><li><code>rendermj</code>를 백엔드 프로세스로 띄웠는데, <code>rendermj</code>와
@@ -45,7 +45,7 @@ MathJax에 전달하고 렌더링 결과를 출력하는 작업만 하면 된다
 않도록 하고 현재 렌더링한 결과만 보이도록 수정했다.</li><li><code>mathjax-preview</code> 패키지와 <code>rendermj</code> 간 주고받는 데이터를 Base64로
 인코딩하도록 했는데 불필요해 보여 제거했다. 또한 임시 파일을 통해
 데이터를 주고받도록 했는데, 임시 버퍼를 사용하도록 바꾸었다.</li><li>미리보기 버퍼에서 수식 렌더링 결과를 버퍼 중앙 배치하도록
-수정했는데, 윈도우 크기 변경 시 업데이트 되지 않았다. 윈도우 크기가
+수정했는데, 윈도우 크기 변경 시 업데이트되지 않았다. 윈도우 크기가
 바뀌면 버퍼도 다시 그리도록 하려니 코드가 너무 복잡해지는 것
 같았다. 별로 중요하지 않은 기능 때문에 코드를 지나치게 복잡하게
 만들고 싶지 않아 왼쪽에 적절히 여백을 주는 선에서 마무리했다.</li><li>미리보기 버퍼를 Read-only로 수정하고 버퍼 높이도 적절히 조정했다.</li></ul><p>대부분 제미니가 생성한 코드를 테스트하고, 수정할 부분을 설명해 다시
@@ -68,8 +68,8 @@ MathJax에 전달하고 렌더링 결과를 출력하는 작업만 하면 된다
 수식에 있는지 여부를 판단할 수 없으므로, 좀 더 복잡한 과정을 거쳐야
 한다.</p><p>현재 구현에서는 인라인 수식이 단락을 넘어가지 않는다고 가정하므로,
 포인트가 속한 단락의 시작부터 <code>$</code>를 검색해 짝을 이루는 위치를 찾고 각
-쌍의 범위를 구한다음, 수집한 범위 중 포인트를 포함하는 범위가 있는지
-확인해야 한다. <code>$</code> 쌍을 구할 때 <code>\$</code>와 같이 이스케이프된 <code>$</code> 또는
+쌍의 범위를 구한 다음, 수집한 범위 중 포인트를 포함하는 범위가 있는지
+확인해야 한다. <code>$</code> 쌍을 구할 때 <code>\$</code>와 같이 이스케이프 된 <code>$</code> 또는
 <code>$$</code>는 포함하지 않도록 주의해야 한다. 이 방법도 완벽한 것은 아니지만
 적어도 포인트 앞뒤로 <code>$</code>가 있다고 무조건 수식으로 인식하는 문제는 피할
 수 있다.</p><p><code>$$</code>도 기본 로직은 동일하지만 검색 범위를 문서 전체로 확장해야

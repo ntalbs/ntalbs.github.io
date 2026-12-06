@@ -6,14 +6,15 @@
 <span aria-hidden=true><svg data-bs-theme-value="dark" class="icon-moon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132.0.263.0.393.0a7.5 7.5.0 007.92 12.446A9 9 0 1112 2.992z"/></svg>
 <svg data-bs-theme-value="light" class="icon-sun" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 108 0 4 4 0 10-8 0m-5 0h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7-.7.7m0 11.4.7.7m-12.1-.7-.7.7"/></svg></span></button></div></div></nav><header class=page-head><div class=container><div class=single-line-text-container><p class=blog-description>내 이 세상 도처에서 쉴 곳을 찾아보았으나, 마침내 찾아낸, 컴퓨터가 있는 구석방보다 나은 곳은 없더라.</p></div></div></header><main class=container role=main><article class=post><header><h1 class=post-title>infix 매크로</h1><p class=post-meta><time datetime=2014-06-25 itemprop=datePublished>2014-06-25</time>
 on
-<a href=/tags/clojure/>Clojure</a></p></header><section class=post-content><p><a href=/2014/clojure-fallacy/>Clojure에 대한 오해</a>에서 LISP 언어가 널리
+<a href=/tags/clojure/>Clojure</a></p></header><section class=post-content><p><a href=/2014/clojure-fallacy/>Clojure에 대한 오해</a>에서 Lisp 언어가 널리
 사용되지 않는 주요 이유 중 하나로 전위 표기법(prefix notation)을
-들었다. LISP의 표현력이 뛰어난 이유 중 하나가 전위 표기법 때문인데
-이것 때문에 LISP이 널리 사용되지 못한다니 역설이 아닐 수 없다.</p><p>전위 표기법이 아무리 막강하다 해도 수식을 작성할 때는 불편하다. 전위
+들었다. Lisp의 표현력이 뛰어난 이유 중 하나가 전위 표기법 때문인데
+이것 때문에 Lisp이 널리 사용되지 못한다니 역설이 아닐 수 없다.</p><p>전위 표기법이 아무리 막강하다 해도 수식을 작성할 때는 불편하다. 전위
 표기법에 웬만큼 익숙해졌다 싶은데도 수식을 입력할 때는 여전히
 번거롭다. 그래서 중위 표기법(infix notation)으로 작성된 수식을 전위
-표기법으로 전환해주는 매크로를 만들면 어떨까 생각했다. 사실 아직까지
-매크로를 작성해본 적이 없어 약간 망설여지긴 했지만 한번 해보기로 했다.</p><p>일반적인 수식을 완벽하게 해석하기는 어려울 것 같아 다음과 같은
+표기법으로 전환해 주는 매크로를 만들면 어떨까 생각했다. 사실 아직까지
+매크로를 작성해 본 적이 없어 약간 망설여지긴 했지만 한번 해보기로
+했다.</p><p>일반적인 수식을 완벽하게 해석하기는 어려울 것 같아 다음과 같은
 제약조건을 두기로 했다.</p><ul><li>괄호 안에는 한 가지 연산자만 들어갈 수 있다. 즉 <code>(1 + 2 + 3)</code>은
 유효하지만 <code>(1 + 2 - 3)</code>은 유효하지 않다. 이 제약조건으로 연산자
 우선순위 문제도 회피할 수 있다.</li><li>연산자와 피연산자 사이에는 반드시 공백이 있어야 한다.</li><li>일단 사칙연산만 지원한다. 즉 <code>+</code>, <code>-</code>, <code>-</code>, <code>/</code>만 사용할 수 있다.</li></ul><p>먼저 다음과 같이 주어진 수식이 유효한지 확인하는 함수를
@@ -24,7 +25,7 @@ on
 </span></span><span class=line><span class=cl>            <span class=nv>rest</span>
 </span></span><span class=line><span class=cl>            <span class=p>(</span><span class=nb>take-nth </span><span class=mi>2</span><span class=p>)</span>
 </span></span><span class=line><span class=cl>            <span class=p>(</span><span class=nb>apply </span><span class=nv>=</span><span class=p>))))</span>
-</span></span></code></pre></div><p>그리고 다음과 같이 매크로를 작성했다. 처음 작성해보는 것이라 어렵지
+</span></span></code></pre></div><p>그리고 다음과 같이 매크로를 작성했다. 처음 작성해 보는 것이라 어렵지
 않을까 생각했는데, 의외로 단순했다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-clojure data-lang=clojure><span class=line><span class=cl><span class=p>(</span><span class=kd>defmacro </span><span class=nv>infix</span> <span class=p>[</span><span class=nv>ops</span><span class=p>]</span>
 </span></span><span class=line><span class=cl>  <span class=p>(</span><span class=k>if </span><span class=p>(</span><span class=nf>coll?</span> <span class=nv>ops</span><span class=p>)</span>
 </span></span><span class=line><span class=cl>    <span class=p>(</span><span class=k>if </span><span class=p>(</span><span class=nf>valid?</span> <span class=nv>ops</span><span class=p>)</span>
@@ -33,7 +34,7 @@ on
 </span></span><span class=line><span class=cl>    <span class=nv>ops</span><span class=p>))</span>
 </span></span></code></pre></div><p>인자가 컬렉션이 아니면 그대로 리턴한다. 컬렉션이면 유효한 수식인지
 확인한다. 유효한 수식인 경우 인자의 두 번째 요소를 연산자로 뽑아내고
-짝수번째 인자를 모두 뽑아 재귀적으로 자신을 다시 호출한다.</p><p>REPL에서 간단히 테스트해보니 잘 된다.</p><pre class=console>
+짝수번째 인자를 모두 뽑아 재귀적으로 자신을 다시 호출한다.</p><p>REPL에서 간단히 테스트해 보니 잘 된다.</p><pre class=console>
 user=> (use '[clojure.walk :only (macroexpand-all)])
 nil
 user=> (macroexpand-all '(infix (1 + 2)))

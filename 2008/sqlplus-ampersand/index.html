@@ -8,7 +8,8 @@
 on
 <a href=/tags/db/>DB
 </a><a href=/tags/oracle/>Oracle
-</a><a href=/tags/sqlplus/>SQL*Plus</a></p></header><section class=post-content><p>문자열 자체에 <code>&</code>가 포함되어 있는 경우 SQL*Plus에서 <code>&</code> 뒤의 단어를 변수로 인식해 그에 대한 값의 입력을 요구한다.</p><pre class=console>
+</a><a href=/tags/sqlplus/>SQL*Plus</a></p></header><section class=post-content><p>문자열 자체에 <code>&</code>가 포함되어 있는 경우 SQL*Plus에서 <code>&</code> 뒤의 단어를
+변수로 인식해 그에 대한 값의 입력을 요구한다.</p><pre class=console>
 SQL&gt; update tbl set a = 'hello&amp;world' where ...
 Enter value for world: _  &lt -- 입력을 기다림
 </pre><p>이걸 어떻게 회피할 수 있을까?</p><h2 id=해결-방법-1>해결 방법 1</h2><p>다음 명령을 실행시킨 후 SQL 실행한다.</p><pre class=console>
