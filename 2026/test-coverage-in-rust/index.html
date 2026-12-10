@@ -19,8 +19,8 @@ on
 </span></span></code></pre></div><p>위 명령은 테스트를 실행하고 커버리지 요약 정보를 콘솔에
 표시한다. <code>--open</code> 옵션을 주면 커버리지 리포트를 HTML로 생성한 후
 브라우저로 열어준다.</p><p>브랜치 커버리지를 보려면 <code>--branch</code> 옵션을 추가해야 한다. <code>--branch</code>는
-unstable 하므로 Niglty 툴체인을 사용하도록 해야 한다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>cargo +nightly llvm-cov --branch
-</span></span></code></pre></div><img class=shadow src=coverage-report.webp alt="커버리지 리포트"><p>매번 <code>cargo llvm-cov --open</code>과 같이 길게 입력하고 싶지 않다면
+unstable 하므로 Niglty 툴체인을 사용하도록 해야 한다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-console data-lang=console><span class=line><span class=cl><span class=go>cargo +nightly llvm-cov --branch
+</span></span></span></code></pre></div><br><img class=shadow src=coverage-report.webp alt="커버리지 리포트"><p>매번 <code>cargo llvm-cov --open</code>과 같이 길게 입력하고 싶지 않다면
 <code>~/.cargo/config.toml</code> 파일에 다음과 같이 <code>alias</code>를 정의할 수 있다.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-toml data-lang=toml><span class=line><span class=cl><span class=p>[</span><span class=nx>alias</span><span class=p>]</span>
 </span></span><span class=line><span class=cl><span class=nx>cov</span> <span class=p>=</span> <span class=s2>&#34;llvm-cov --html --open&#34;</span>
 </span></span><span class=line><span class=cl><span class=p>...</span>
